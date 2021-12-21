@@ -1,3 +1,5 @@
+
+---
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -93,7 +95,7 @@ data:
   K8S_TOKEN_FILE: "/tmp/serviceaccount/token"
 # Containers section
 ---
-apiVersion: apps/v1
+apiVersion: extensions/v1beta1
 kind: DaemonSet
 metadata:
   name: config-zookeeper
@@ -140,7 +142,7 @@ spec:
         hostPath:
           path: /var/log/contrail/config-zookeeper
 ---
-apiVersion: apps/v1
+apiVersion: extensions/v1beta1
 kind: DaemonSet
 metadata:
   name: analytics-zookeeper
@@ -187,7 +189,7 @@ spec:
         hostPath:
           path: /var/log/contrail/analytics-zookeeper
 ---
-apiVersion: apps/v1
+apiVersion: extensions/v1beta1
 kind: DaemonSet
 metadata:
   name: kafka
@@ -232,7 +234,7 @@ spec:
         hostPath:
           path: /var/lib/contrail/kafka-logs
 ---
-apiVersion: apps/v1
+apiVersion: extensions/v1beta1
 kind: DaemonSet
 metadata:
   name: contrail-analyticsdb
@@ -280,7 +282,7 @@ spec:
         hostPath:
           path: /var/log/contrail/analyticsdb
 ---
-apiVersion: apps/v1
+apiVersion: extensions/v1beta1
 kind: DaemonSet
 metadata:
   name: contrail-configdb
@@ -328,7 +330,7 @@ spec:
         hostPath:
           path: /var/log/contrail/configdb
 ---
-apiVersion: apps/v1
+apiVersion: extensions/v1beta1
 kind: DaemonSet
 metadata:
   name: contrail-database-nodemgr
@@ -407,7 +409,7 @@ spec:
         hostPath:
           path: /usr/bin
 ---
-apiVersion: apps/v1
+apiVersion: extensions/v1beta1
 kind: DaemonSet
 metadata:
   name: contrail-analytics
@@ -544,7 +546,7 @@ spec:
         hostPath:
           path: /usr/bin
 ---
-apiVersion: apps/v1
+apiVersion: extensions/v1beta1
 kind: DaemonSet
 metadata:
   name: contrail-controller-control
@@ -662,7 +664,7 @@ spec:
         hostPath:
           path: /usr/bin
 ---
-apiVersion: apps/v1
+apiVersion: extensions/v1beta1
 kind: DaemonSet
 metadata:
   name: contrail-controller-config
@@ -789,7 +791,7 @@ spec:
         hostPath:
           path: /usr/bin
 ---
-apiVersion: apps/v1
+apiVersion: extensions/v1beta1
 kind: DaemonSet
 metadata:
   name: contrail-controller-webui
@@ -862,7 +864,7 @@ spec:
         hostPath:
           path: /usr/bin
 ---
-apiVersion: apps/v1
+apiVersion: extensions/v1beta1
 kind: DaemonSet
 metadata:
   name: redis
@@ -904,7 +906,7 @@ spec:
         hostPath:
           path: /var/log/contrail/redis
 ---
-apiVersion: apps/v1
+apiVersion: extensions/v1beta1
 kind: DaemonSet
 metadata:
   name: rabbitmq
@@ -956,7 +958,7 @@ spec:
         hostPath:
           path: /var/log/contrail/rabbitmq
 ---
-apiVersion: apps/v1
+apiVersion: extensions/v1beta1
 kind: DaemonSet
 metadata:
   name: contrail-kube-manager
@@ -1026,7 +1028,7 @@ spec:
         hostPath:
           path: /usr/bin
 ---
-apiVersion: apps/v1
+apiVersion: extensions/v1beta1
 kind: DaemonSet
 metadata:
   name: contrail-agent
@@ -1204,7 +1206,7 @@ spec:
 # Meta information section
 ---
 kind: ClusterRole
-apiVersion: rbac.authorization.k8s.io/v1
+apiVersion: rbac.authorization.k8s.io/v1beta1
 metadata:
   name: contrail-kube-manager
   namespace: kube-system
@@ -1219,7 +1221,7 @@ metadata:
   name: contrail-kube-manager
   namespace: kube-system
 ---
-apiVersion: rbac.authorization.k8s.io/v1
+apiVersion: rbac.authorization.k8s.io/v1beta1
 kind: ClusterRoleBinding
 metadata:
   name: contrail-kube-manager
